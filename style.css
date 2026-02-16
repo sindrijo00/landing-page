@@ -1,0 +1,203 @@
+/* ===== CSS VARIABLES ===== */
+/* Define colors once, reuse everywhere. Change one value = whole site updates. */
+:root {
+    --bg-dark: #1e1e24;
+    --bg-card: #2b2a30;
+    --accent: #f0a500;
+    --accent-hover: #d4920a;
+    --text: #e0e0e0;
+    --text-muted: #888;
+    --radius: 15px;
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg-dark);
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #18181f;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ===== HERO SECTION ===== */
+#hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(135deg, #1e1e24 0%, #2b2a30 50%, #1e1e24 100%);
+}
+
+.avatar {
+    width: 240px;
+    height: 240px;
+    border-radius: var(--radius);
+    background-color: var(--bg-card);
+    border: 3px solid var(--accent);
+    margin: 0 auto 30px;
+    box-shadow: 0 0 20px rgba(240, 165, 0, 0.3);
+}
+
+#hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+#hero p {
+    font-size: 20px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 60px;
+    margin-bottom: 20px;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+/* ===== CARD STYLE ===== */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 30px rgba(240, 165, 0, 0.15);
+    transform: translateY(-3px);
+}
+
+/* ===== SKILLS GRID ===== */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 25px 30px;
+    flex: 1 1 calc(50% - 15px);
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(240, 165, 0, 0.2);
+    border-color: var(--accent);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #1e1e24;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 20px;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 0 25px rgba(240, 165, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #18181f;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+/* This defines the animation: start invisible + 30px below, end visible + in place */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply the animation to sections with the fade-in class */
+.fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Stagger the animations — each section waits a bit longer */
+#about.fade-in {
+    animation-delay: 0.1s;
+    opacity: 0;
+}
+
+#skills.fade-in {
+    animation-delay: 0.3s;
+    opacity: 0;
+}
+
+#contact.fade-in {
+    animation-delay: 0.5s;
+    opacity: 0;
+}
